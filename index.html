@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepChat — Gemini AI Assistant</title>
+    <meta name="description" content="A professional AI chatbot powered by Google Gemini with a premium glassmorphism UI.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Abstract Background Elements -->
+    <div class="glow-container">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✧</span>
+                    <span class="logo-text">DeepChat</span>
+                </div>
+                <button class="icon-btn close-sidebar" id="closeSidebar">✕</button>
+            </div>
+            
+            <button class="new-chat-btn" id="newChat">
+                <span>+</span> New Chat
+            </button>
+
+            <div class="chat-history" id="chatHistory">
+                <!-- History items will be injected here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name">Guest User</span>
+                        <span class="user-status">Online</span>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <span class="sun">☼</span>
+                    <span class="moon">☾</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-chat">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="icon-btn menu-btn" id="openSidebar">☰</button>
+                    <h1>AI Assistant</h1>
+                    <div class="model-selector-container">
+                        <button class="model-select-trigger" id="modelSelectTrigger">
+                            <span id="activeModelName">Gemini 1.5 Flash</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="model-options" id="modelOptions">
+                            <div class="model-option active" data-model="gemini-1.5-flash-latest" data-name="Gemini 1.5 Flash">
+                                <div class="option-info">
+                                    <span class="option-title">Flash 1.5</span>
+                                    <span class="option-desc">Fast & Efficient</span>
+                                </div>
+                            </div>
+                            <div class="model-option" data-model="gemini-1.5-pro-latest" data-name="Gemini 1.5 Pro">
+                                <div class="option-info">
+                                    <span class="option-title">Pro 1.5</span>
+                                    <span class="option-desc">Smart & Powerful</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="clearChat" title="Clear Chat">🗑</button>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">✧</div>
+                    <h2>How can I help you today?</h2>
+                    <p>Ask anything about coding, writing, or just have a conversation.</p>
+                    
+                    <div class="suggestions">
+                        <button class="suggestion-chip">Write a professional email</button>
+                        <button class="suggestion-chip">Explain quantum physics</button>
+                        <button class="suggestion-chip">Help me with JS code</button>
+                        <button class="suggestion-chip">Latest AI trends</button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will appear here -->
+                </div>
+                
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="avatar ai-avatar">✧</div>
+                    <div class="dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="Type your message here..." rows="1"></textarea>
+                    <button id="sendMessage" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+                <p class="disclaimer">DeepChat can make mistakes. Verify important information.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
